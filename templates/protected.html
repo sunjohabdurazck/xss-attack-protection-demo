@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>🛡️ Protected – TechMart Reviews</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <a class="back" href="/">← Back to Home</a>
+        <span class="badge">🛡️ PROTECTED VERSION — ENTERPRISE SECURITY</span>
+    </div>
+
+    <div class="safe-banner">
+        <div class="icon">🛡️</div>
+        <div>
+            <h3>This page is fully protected against XSS attacks!</h3>
+            <p>All user input is HTML-escaped server-side before storage and rendering. A strict
+                <strong>Content-Security-Policy</strong> header also blocks all inline scripts — even if something
+                slipped through, it would never execute. Try the same XSS payloads from the vulnerable page — they'll
+                render as harmless text.</p>
+            <p style="margin-top: .5rem;"><code>Content-Security-Policy: script-src 'none'</code> • <code>X-XSS-Protection: 1; mode=block</code></p>
+        </div>
+    </div>
+
+    <div class="product-hero">
+        <div class="product-emoji">💻</div>
+        <div class="product-info">
+            <h1>ProBook X500 Laptop</h1>
+            <div class="price">$1,299.99</div>
+            <div class="stars">★★★★☆</div>
+            <p>Intel Core i7 · 16GB RAM · 512GB SSD · 15.6" 4K Display · Backlit Keyboard · Thunderbolt 4</p>
+        </div>
+    </div>
+
+    <!-- Review Form -->
+    <div class="section">
+        <h2>Write a Review</h2>
+        <form method="POST" action="/protected">
+            <div class="row">
+                <div>
+                    <label>Your Name</label>
+                    <input type="text" name="name" placeholder="John Doe" value="">
+                </div>
+                <div>
+                    <label>Rating</label>
+                    <select name="rating">
+                        <option>⭐⭐⭐⭐⭐ 5 stars - Excellent</option>
+                        <option>⭐⭐⭐⭐ 4 stars - Good</option>
+                        <option>⭐⭐⭐ 3 stars - Average</option>
+                        <option>⭐⭐ 2 stars - Poor</option>
+                        <option>⭐ 1 star - Terrible</option>
+                    </select>
+                </div>
+            </div>
+            <div>
+                <label>Review</label>
+                <textarea name="review" placeholder="Share your detailed experience with this product..."></textarea>
+            </div>
+            <button class="submit-btn" type="submit">Post Secure Review 🛡️</button>
+            <p class="safe-note">✅ HTML escaping enabled • CSP active • XSS protection</p>
+        </form>
+    </div>
+
+    <!-- Defense in Depth -->
+    <div class="section">
+        <h2>🛡️ Defense-in-Depth Protection</h2>
+        <div class="protection-grid">
+            <div class="pcard">
+                <div class="picon">🔤</div>
+                <h4>HTML Escaping</h4>
+                <p><code>html.escape()</code> converts <code>&lt;script&gt;</code> → <code>&amp;lt;script&amp;gt;</code> so scripts become harmless text.</p>
+            </div>
+            <div class="pcard">
+                <div class="picon">📋</div>
+                <h4>Content Security Policy</h4>
+                <p><code>script-src 'none'</code> tells the browser to block ALL JavaScript execution — even inline event handlers.</p>
+            </div>
+            <div class="pcard">
+                <div class="picon">🔒</div>
+                <h4>Auto-Escaping Templates</h4>
+                <p>Jinja2 renders without the <code>| safe</code> filter, so all output is automatically escaped by default.</p>
+            </div>
+            <div class="pcard">
+                <div class="picon">🧱</div>
+                <h4>Defence in Depth</h4>
+                <p>Multiple security layers: escape input → escape output → block scripts → security headers.</p>
+            </div>
+        </div>
+
+        <div class="code-block">
+            <span class="comment"># ✅ GOOD — Python (app.py)</span><br>
+            <span class="keyword">import</span> html<br><br>
+            <span class="keyword">def</span> sanitize(text):<br>
+            &nbsp;&nbsp;<span class="keyword">return</span> html.escape(text, quote=<span class="string">True</span>)  <span class="comment"># converts &lt;script&gt; → &amp;lt;script&amp;gt;</span><br><br>
+            name = sanitize(request.form.get(<span class="string">"name"</span>, <span class="string">""</span>))<br>
+            review = sanitize(request.form.get(<span class="string">"review"</span>, <span class="string">""</span>))<br><br>
+            <span class="comment"># ✅ CSP header blocks all scripts as final defense layer</span><br>
+            resp.headers[<span class="string">"Content-Security-Policy"</span>] = <span class="string">"script-src 'none';"</span>
+        </div>
+    </div>
+
+    <!-- Security Headers -->
+    <div class="section">
+        <h2>📡 Security Headers Applied</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin-bottom:1rem;">Open DevTools → Network tab → check Response Headers</p>
+        <table class="headers-table">
+            <tr>
+                <th>Header</th>
+                <th>Value</th>
+                <th>Protection</th>
+            </tr>
+            <tr>
+                <td>Content-Security-Policy</td>
+                <td><code>default-src 'self'; script-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;</code></td>
+                <td>Blocks inline scripts, only allows self-hosted resources</td>
+            </tr>
+            <tr>
+                <td>X-XSS-Protection</td>
+                <td><code>1; mode=block</code></td>
+                <td>Enables browser XSS filter (legacy)</td>
+            </tr>
+            <tr>
+                <td>X-Content-Type-Options</td>
+                <td><code>nosniff</code></td>
+                <td>Prevents MIME-type sniffing</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Reviews -->
+    <div class="section">
+        <h2>Customer Reviews <a href="/clear_protected" class="clear-btn">Clear All</a></h2>
+        {% if reviews %}
+            {% for r in reviews %}
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer">{{ r.name }}</span>
+                    <span>{{ r.rating }}</span>
+                </div>
+                <div class="review-body">{{ r.review }}</div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">✨ No reviews yet — try posting the same XSS payload from the vulnerable page. It will render as plain text!</p>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

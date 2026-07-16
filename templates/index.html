@@ -1,0 +1,249 @@
+---
+
+### 4. **`templates/index.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>XSS Demo – ShopSecure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --red: #ff3b30;
+            --green: #28c76f;
+            --dark: #0d0d0d;
+            --card: #161616;
+            --border: #2a2a2a;
+            --text: #e8e8e8;
+            --muted: #888;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background-image: radial-gradient(ellipse at 20% 20%, #1a0a0a 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, #0a1a0a 0%, transparent 60%);
+        }
+
+        .badge {
+            font-family: 'Syne', sans-serif;
+            font-size: .7rem;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            background: var(--border);
+            color: var(--muted);
+            padding: .35em 1em;
+            border-radius: 999px;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.05;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        h1 span.red {
+            color: var(--red);
+        }
+
+        h1 span.green {
+            color: var(--green);
+        }
+
+        .sub {
+            color: var(--muted);
+            text-align: center;
+            max-width: 460px;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            font-size: .95rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        @media (max-width: 560px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card.danger {
+            border-color: #3d1010;
+        }
+
+        .card.safe {
+            border-color: #0d3320;
+        }
+
+        .card.danger:hover {
+            border-color: var(--red);
+        }
+
+        .card.safe:hover {
+            border-color: var(--green);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+        }
+
+        .card h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.25rem;
+        }
+
+        .card.danger h2 {
+            color: var(--red);
+        }
+
+        .card.safe h2 {
+            color: var(--green);
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .88rem;
+            line-height: 1.55;
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: .75rem 1.5rem;
+            border-radius: 10px;
+            font-family: 'Syne', sans-serif;
+            font-size: .9rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            transition: opacity .15s, transform .15s;
+        }
+
+        .btn:hover {
+            opacity: .85;
+            transform: scale(1.02);
+        }
+
+        .btn-red {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .tip {
+            margin-top: 2.5rem;
+            background: #111;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            max-width: 700px;
+            width: 100%;
+            font-size: .82rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .tip strong {
+            color: #fff;
+            font-size: .85rem;
+        }
+
+        .tip code {
+            background: #1e1e1e;
+            color: #f7c06e;
+            padding: .1em .4em;
+            border-radius: 4px;
+            font-size: .82rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="badge">Web Security Assessment Demo</div>
+
+    <h1>
+        <span class="red">XSS Attack</span><br>
+        vs&nbsp;<span class="green">Protection</span>
+    </h1>
+
+    <p class="sub">
+        A live e-commerce product review demo showing how Cross-Site Scripting works —
+        and exactly how to stop it.
+    </p>
+
+    <div class="cards">
+        <div class="card danger">
+            <div class="card-icon">💀</div>
+            <h2>Vulnerable Page</h2>
+            <p>Raw user input is rendered directly into the page. Scripts execute freely — perfect for showing the
+                attack.</p>
+            <a class="btn btn-red" href="/vulnerable">Launch Attack Demo →</a>
+        </div>
+
+        <div class="card safe">
+            <div class="card-icon">🛡️</div>
+            <h2>Protected Page</h2>
+            <p>Input is HTML-escaped, CSP headers block inline scripts, and security headers are applied.</p>
+            <a class="btn btn-green" href="/protected">Launch Secure Demo →</a>
+        </div>
+    </div>
+
+    <div class="tip">
+        <strong>🧪 Try this XSS payload in the Vulnerable page:</strong><br>
+        Name: <code>Hacker</code> &nbsp;|&nbsp;
+        Review: <code>&lt;script&gt;alert('XSS! Cookie: '+document.cookie)&lt;/script&gt;</code><br><br>
+        Then paste the <strong>exact same input</strong> into the Protected page — nothing will execute.
+    </div>
+
+</body>
+
+</html>
